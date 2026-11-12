@@ -33,22 +33,22 @@
 .lede p b{background:var(--tint);padding:0 .1em;box-decoration-break:clone}
 .chan{margin-top:clamp(16px,2.4vw,28px)}
 .ch{grid-column:span 6;border:1px solid var(--rule);padding:clamp(20px,2.6vw,34px);display:flex;flex-direction:column;gap:14px;min-height:clamp(200px,22vw,260px);justify-content:space-between}
-.ch .k{font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
-.ch .note{font-family:var(--mono);font-size:.58rem;letter-spacing:.06em;color:var(--mute);line-height:1.7}
+.ch .k{font-family:var(--mono);font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.ch .note{font-family:var(--mono);font-size:.6875rem;letter-spacing:.06em;color:var(--mute);line-height:1.7}
 .ch .gh{font-weight:700;font-size:clamp(1.3rem,3.4vw,2.4rem);letter-spacing:-.035em;line-height:1;border-bottom:2px solid var(--ink);padding-bottom:5px;align-self:flex-start;word-break:break-word}
 .ch a.gh:hover{color:var(--graph);border-color:var(--graph)}
 .facts{margin-top:clamp(16px,2.4vw,28px)}
 .fc{grid-column:span 3;border:1px solid var(--rule);padding:clamp(14px,1.6vw,20px)}
-.fc h4{margin:0 0 10px;font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.fc h4{margin:0 0 10px;font-family:var(--mono);font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 .fc .hd{font-weight:700;font-size:1.05rem;letter-spacing:-.02em;margin-bottom:6px}
 .fc p{margin:0;color:var(--mute);font-size:.86rem;text-wrap:pretty}
 .brief{grid-column:span 6}
 .brief ol{margin:0;padding:0;list-style:none;counter-reset:b}
 .brief li{counter-increment:b;position:relative;padding-left:34px;margin-bottom:14px;color:var(--mute);font-size:.94rem;text-wrap:pretty}
-.brief li::before{content:counter(b,decimal-leading-zero);position:absolute;left:0;top:.1em;font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;color:var(--ink)}
+.brief li::before{content:counter(b,decimal-leading-zero);position:absolute;left:0;top:.1em;font-family:var(--mono);font-size:.6875rem;letter-spacing:.08em;color:var(--ink)}
 .brief li b{color:var(--ink);font-weight:400}
 .no{grid-column:7 / span 6;border-left:1px solid var(--rule);padding-left:clamp(16px,2vw,28px)}
-.no h4{margin:0 0 10px;font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.no h4{margin:0 0 10px;font-family:var(--mono);font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 .no p{margin:0 0 12px;color:var(--mute);font-size:.94rem;text-wrap:pretty}
 .no p:last-child{margin:0}
 @media(max-width:1100px){.lede p{grid-column:span 12}.ch{grid-column:span 12}.fc{grid-column:span 6}.brief,.no{grid-column:1 / span 12}.no{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:22px;margin-top:22px}}
@@ -56,6 +56,7 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="grid-ov"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <div class="wrap">
@@ -65,7 +66,7 @@
     <span class="r"><button class="tgl" data-tgl>Dark</button></span>
   </div>
 
-  <header class="poster">
+  <header class="poster" id="main">
     <h1 class="pt mid"><span><i>Contact</i></span></h1>
     <div class="pt out mid"><span><i>Pudit C.</i></span></div>
     <div class="blk"><span>Senior developer</span><span>Bangkok · UTC+7</span><span>Two channels</span><span class="sp">Reply within a day or two</span></div>

@@ -29,35 +29,36 @@
 .lede p{grid-column:span 7;margin:0;font-size:clamp(1rem,1.5vw,1.28rem);line-height:1.45;letter-spacing:-.015em;text-wrap:pretty}
 .lede p b{background:var(--tint);padding:0 .1em;box-decoration-break:clone}
 .lede .st{grid-column:9 / span 4;border:1px solid var(--rule);padding:clamp(14px,1.6vw,20px);align-self:start}
-.lede .st h4{margin:0 0 8px;font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.lede .st h4{margin:0 0 8px;font-family:var(--mono);font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 .lede .st p{grid-column:auto;font-size:.86rem;color:var(--mute)}
 .tile{border:1px solid var(--rule);padding:clamp(14px,1.6vw,20px);min-height:132px;display:flex;flex-direction:column;justify-content:space-between}
 .tile.s3{grid-column:span 3}.tile.s6{grid-column:span 6}.tile.s12{grid-column:span 12}
-.tile h4{margin:0;font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.tile h4{margin:0;font-family:var(--mono);font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 .tile .big{font-weight:700;font-size:clamp(2.2rem,4.6vw,3.6rem);letter-spacing:-.04em;line-height:1}
-.tile .cap{font-family:var(--mono);font-size:.56rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tile .cap{font-family:var(--mono);font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .lang{display:flex;flex-direction:column;gap:9px;margin-top:14px}
-.lang .r{display:grid;grid-template-columns:110px 1fr 40px;gap:12px;align-items:center;font-family:var(--mono);font-size:.6rem;letter-spacing:.04em}
+.lang .r{display:grid;grid-template-columns:110px 1fr 40px;gap:12px;align-items:center;font-family:var(--mono);font-size:.6875rem;letter-spacing:.04em}
 .lang .t{height:6px;background:var(--tint);overflow:hidden}
 .lang .t i{display:block;height:100%;background:var(--ink);width:0}
 .lang .p{text-align:right;color:var(--mute)}
 .feed{margin-top:14px;display:flex;flex-direction:column}
 .feed .e{display:grid;grid-template-columns:132px 1fr auto;gap:14px;padding:8px 0;border-top:1px solid var(--rule);font-size:.84rem;align-items:baseline}
-.feed .e .ty{font-family:var(--mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.feed .e .ty{font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
 .feed .e .rp{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.feed .e .wn{font-family:var(--mono);font-size:.56rem;color:var(--mute);white-space:nowrap}
+.feed .e .wn{font-family:var(--mono);font-size:.6875rem;color:var(--mute);white-space:nowrap}
 .repos{margin-top:clamp(16px,2.4vw,28px)}
 .rp-row{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.6vw,24px);padding-block:14px;border-bottom:1px solid var(--rule);align-items:baseline;transition:background .3s}
 .rp-row:hover{background:var(--tint)}
 .rp-row .nm{grid-column:span 4;font-weight:700;font-size:1rem;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis}
 .rp-row .ds{grid-column:span 5;color:var(--mute);font-size:.86rem}
-.rp-row .lg{grid-column:span 2;font-family:var(--mono);font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.rp-row .up{grid-column:span 1;text-align:right;font-family:var(--mono);font-size:.56rem;color:var(--faint);white-space:nowrap}
+.rp-row .lg{grid-column:span 2;font-family:var(--mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.rp-row .up{grid-column:span 1;text-align:right;font-family:var(--mono);font-size:.6875rem;color:var(--faint);white-space:nowrap}
 @media(max-width:1100px){.lede p,.lede .st{grid-column:span 12}.lede .st{grid-column:1 / span 12;margin-top:20px}.tile.s3{grid-column:span 6}.tile.s6{grid-column:span 12}.rp-row .nm{grid-column:span 5}.rp-row .ds{grid-column:span 7}.rp-row .lg,.rp-row .up{display:none}}
 @media(max-width:680px){.tile.s3{grid-column:span 12}.lang .r{grid-template-columns:84px 1fr 36px}.feed .e{grid-template-columns:1fr auto}.feed .e .ty{display:none}.rp-row .nm,.rp-row .ds{grid-column:span 12}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="grid-ov"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <div class="wrap">
@@ -67,7 +68,7 @@
     <span class="r"><button class="tgl" data-tgl>Dark</button></span>
   </div>
 
-  <header class="poster">
+  <header class="poster" id="main">
     <h1 class="pt mid"><span><i>Live</i></span></h1>
     <div class="pt out mid"><span><i>Signals</i></span></div>
     <div class="blk"><span>Public GitHub data</span><span>github.com/PuditC</span><span id="blkState">Fetching…</span><span class="sp">Refreshes on load</span></div>

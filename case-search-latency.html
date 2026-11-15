@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two minutes to one second — Case study · Pudit Chokmeesuk</title>
-<meta name="description" content="Case study: a keyword search that averaged 121 seconds was waiting, not working. How Query Store and execution plans found a parallelism stall: a reversible stopgap brought it to about a second, then a query rewrite fixed the cause.">
+<meta name="description" content="Case study: a search averaging 121 seconds was waiting, not working. Query Store found a parallelism stall; a stopgap got it to ~1s, a rewrite fixed it.">
 <link rel="canonical" href="https://puditc.github.io/case-search-latency.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
@@ -34,28 +34,28 @@
 .lede .tx p:last-child{margin-bottom:0}
 .lede .tx b{background:var(--tint);padding:0 .1em;box-decoration-break:clone}
 .lede .fk{grid-column:9 / span 4;border:1px solid var(--rule);padding:clamp(14px,1.6vw,20px);align-self:start}
-.lede .fk h4{margin:0 0 12px;font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.lede .fk h4{margin:0 0 12px;font-family:var(--mono);font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 .lede .fk dl{margin:0;display:flex;flex-direction:column}
 .lede .fk .r{display:grid;grid-template-columns:88px 1fr;gap:12px;padding-block:8px;border-bottom:1px solid var(--rule);font-size:.86rem}
 .lede .fk .r:last-child{border-bottom:0}
-.lede .fk dt{font-family:var(--mono);font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-top:3px}
+.lede .fk dt{font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-top:3px}
 .lede .fk dd{margin:0;color:var(--ink)}
 .dec{grid-column:span 6;padding-block:clamp(20px,3vw,32px);border-top:1px solid var(--rule)}
 .dec.full{grid-column:span 12}
-.dec .n{font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.dec .n{font-family:var(--mono);font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 .dec h3{margin:10px 0 10px;font-weight:700;font-size:clamp(1.1rem,1.9vw,1.5rem);letter-spacing:-.025em;line-height:1.1}
 .dec p{margin:0 0 12px;color:var(--mute);font-size:.92rem;text-wrap:pretty}
 .dec p:last-child{margin-bottom:0}
 .dec code{font-family:var(--mono);font-size:.7rem;color:var(--ink);background:var(--tint);padding:2px 5px}
-pre{margin:14px 0 0;padding:14px;border:1px solid var(--rule);background:var(--tint);overflow-x:auto;font-family:var(--mono);font-size:.68rem;line-height:1.7;color:var(--ink)}
+pre{margin:14px 0 0;padding:14px;border:1px solid var(--rule);background:var(--tint);overflow-x:auto;font-family:var(--mono);font-size:.6875rem;line-height:1.7;color:var(--ink)}
 pre .c{color:var(--faint)}
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.84rem}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule)}
-th{font-family:var(--mono);font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:400}
+th{font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:400}
 .nums{grid-column:span 3;text-align:left}
 .nums b{display:block;font-weight:700;font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-.04em;line-height:1}
-.nums span{display:block;margin-top:8px;font-family:var(--mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.nums span{display:block;margin-top:8px;font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 [data-theme=dark] .nums span{color:rgba(0,0,0,.55)}
 .left{grid-column:span 12}
 .left ul{margin:0;padding:0;list-style:none}
@@ -64,12 +64,13 @@ th{font-family:var(--mono);font-size:.54rem;letter-spacing:.1em;text-transform:u
 .nav-p{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.6vw,24px);padding-block:clamp(24px,4vw,44px);border-top:2px solid var(--ink)}
 .nav-p a{grid-column:span 6;display:flex;flex-direction:column;gap:8px;padding:clamp(16px,2vw,24px);border:1px solid var(--rule);transition:background .35s,color .35s}
 .nav-p a:hover{background:var(--ink);color:var(--paper)}
-.nav-p a span{font-family:var(--mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.nav-p a span{font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
 .nav-p a b{font-weight:700;font-size:clamp(1.1rem,2.2vw,1.7rem);letter-spacing:-.03em}
 @media(max-width:1100px){.lede .tx{grid-column:span 12}.lede .fk{grid-column:1 / span 12;margin-top:20px}.dec{grid-column:span 12}.nums{grid-column:span 6}.nav-p a{grid-column:span 12}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="grid-ov"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <div class="wrap">
@@ -79,7 +80,7 @@ th{font-family:var(--mono);font-size:.54rem;letter-spacing:.1em;text-transform:u
     <span class="r"><button class="tgl" data-tgl>Dark</button></span>
   </div>
 
-  <header class="poster">
+  <header class="poster" id="main">
     <span class="m" style="color:var(--faint)">Case study 02 — Performance</span>
     <h1 class="pt mid"><span><i>Two minutes</i></span></h1>
     <div class="pt out mid"><span><i>to one second</i></span></div>

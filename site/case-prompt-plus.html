@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prompt Plus Accounting — Case study · Pudit Chokmeesuk</title>
+<title>Prompt Plus Accounting case study | Pudit Chokmeesuk</title>
 <meta name="description" content="Case study: a bilingual accounting-firm site whose staff edit every page, price and post, plus a Thai filing calendar kept in code. React, Vite, Firebase.">
 <link rel="canonical" href="https://puditc.github.io/case-prompt-plus.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Pudit Chokmeesuk">
 <meta property="og:locale" content="en">
-<meta property="og:title" content="Prompt Plus Accounting — Case study">
-<meta property="og:description" content="A bilingual accounting-firm site whose own staff edit every page, price and post — plus a Thai statutory filing calendar kept in code.">
+<meta property="og:title" content="Prompt Plus Accounting case study">
+<meta property="og:description" content="A bilingual accounting-firm site whose own staff edit every page, price and post, plus a Thai statutory filing calendar kept in code.">
 <meta property="og:url" content="https://puditc.github.io/case-prompt-plus.html">
 <meta property="og:image" content="https://puditc.github.io/assets/shot-promptplus-2026.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Work","item":"https://puditc.github.io/"},{"@type":"ListItem","position":2,"name":"Prompt Plus Accounting","item":"https://puditc.github.io/case-prompt-plus.html"}]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="poster.css">
 <script>(()=>{try{const t=localStorage.getItem('pf-poster-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
 <style>
@@ -96,7 +96,7 @@ td .au{font-family:var(--mono);font-size:.6875rem;letter-spacing:.08em;text-tran
   </div>
 
   <header class="poster" id="main">
-    <span class="m" style="color:var(--faint)">Case study 01 — Client work</span>
+    <span class="m" style="color:var(--faint)">Case study 01 · Client work</span>
     <h1 class="pt mid"><span><i>Prompt Plus</i></span></h1>
     <div class="pt out mid"><span><i>Accounting</i></span></div>
     <div class="blk"><span>Solo build</span><span>React · Vite · Firebase</span><span>2026</span><span class="sp">Bilingual TH / EN</span></div>
@@ -105,13 +105,13 @@ td .au{font-family:var(--mono);font-size:.6875rem;letter-spacing:.08em;text-tran
   <section class="lede g12">
     <div class="tx">
       <p>An accounting firm needed a website that its own staff could keep current: seven pages, two languages, articles and news posted weekly. <b>Nobody in the office was going to run a deploy to change a phone number.</b></p>
-      <p>So the site reads all of its content from an API, and a second small app — the admin — writes it. The only thing that stays in code is the part that must not drift: the Thai statutory filing calendar, where a wrong due date is a fine rather than a typo.</p>
+      <p>So the site reads all of its content from an API, and a second small app, the admin, writes it. The only thing that stays in code is the part that must not drift: the Thai statutory filing calendar, where a wrong due date is a fine rather than a typo.</p>
     </div>
     <div class="fk">
       <h4>Project facts</h4>
       <dl>
         <div class="r"><dt>Client</dt><dd>Prompt Plus Accounting, Bangkok</dd></div>
-        <div class="r"><dt>Role</dt><dd>Sole engineer — architecture, both front-ends, backend, security review, deployment</dd></div>
+        <div class="r"><dt>Role</dt><dd>Sole engineer: architecture, both front-ends, backend, security review, deployment</dd></div>
         <div class="r"><dt>Scope</dt><dd>Bilingual marketing site, admin CMS, statutory filing calendar, automated delivery</dd></div>
         <div class="r"><dt>Stack</dt><dd>React · Vite · Firebase Hosting · Cloud Functions · Firestore</dd></div>
         <div class="r"><dt>Status</dt><dd>Live since September 2026 at promptplus-accounting.com</dd></div>
@@ -119,7 +119,7 @@ td .au{font-family:var(--mono);font-size:.6875rem;letter-spacing:.08em;text-tran
     </div>
   </section>
 
-  <div class="shots rv3">
+  <div class="shots">
     <figure><div class="fr"><img src="assets/shot-promptplus-2026.png" alt="Prompt Plus Accounting home page, Thai" width="1440" height="900"></div><figcaption><span>01 Home</span><span>main-web</span></figcaption></figure>
     <figure><div class="fr"><img src="assets/shot-promptplus-calendar-2026.png" alt="The 2569 statutory filing calendar, showing the current month's deadlines" width="1440" height="900"></div><figcaption><span>02 Filing calendar</span><span>main-web</span></figcaption></figure>
     <figure><div class="fr"><img src="assets/shot-promptplus-admin-2026.png" alt="The admin content editor, with the live preview beside the fields" width="1440" height="900"></div><figcaption><span>03 Admin</span><span>Admin app</span></figcaption></figure>
@@ -128,23 +128,23 @@ td .au{font-family:var(--mono);font-size:.6875rem;letter-spacing:.08em;text-tran
 
 <div class="wrap sec">
   <div class="sh"><h2 data-sc>Three parts</h2><span class="n">One server, two apps</span><span class="c">Architecture</span></div>
-  <div class="parts g12 rv3">
-    <div class="part"><span class="k">Part 01 — main-web</span><h3>Public site</h3><p>Pages have real /th and /en URLs, rendered on the server for crawlers; the admin app uses hash routing. Every string is a <code>{th, en}</code> pair, switchable on every page. Content is fetched at runtime, and if that fetch fails the app falls back to a snapshot bundled at build time — so the site never renders empty, and never renders twice.</p></div>
-    <div class="part"><span class="k">Part 02 — admin</span><h3>Admin app</h3><p>Posts (articles and news, both languages) and site content. The editing forms are generated from the shape of the content JSON — add a field to <code>content.json</code> and the form picks it up with no admin code change. New posts appear on the site immediately; the home page pulls the three latest.</p></div>
-    <div class="part"><span class="k">Part 03 — backend</span><h3>Content service</h3><p>Serverless functions in Singapore, backed by a managed document store. The same service renders finished HTML for crawlers, so the marketing pages are readable without running JavaScript. Published content is public by design; everything that changes it sits behind the firm’s own Google accounts.</p></div>
+  <div class="parts g12">
+    <div class="part"><span class="k">Part 01 · main-web</span><h3>Public site</h3><p>Pages have real /th and /en URLs, rendered on the server for crawlers; the admin app uses hash routing. Every string is a <code>{th, en}</code> pair, switchable on every page. Content is fetched at runtime, and if that fetch fails the app falls back to a snapshot bundled at build time, so the site never renders empty, and never renders twice.</p></div>
+    <div class="part"><span class="k">Part 02 · admin</span><h3>Admin app</h3><p>Posts (articles and news, both languages) and site content. The editing forms are generated from the shape of the content JSON: add a field to <code>content.json</code> and the form picks it up with no admin code change. New posts appear on the site immediately; the home page pulls the three latest.</p></div>
+    <div class="part"><span class="k">Part 03 · backend</span><h3>Content service</h3><p>Serverless functions in Singapore, backed by a managed document store. The same service renders finished HTML for crawlers, so the marketing pages are readable without running JavaScript. Published content is public by design; everything that changes it sits behind the firm’s own Google accounts.</p></div>
   </div>
   <div class="flow"><b>Reader</b><span>→</span><b>edge cache</b><span>→</span><b>prerendered page</b><span>·</span><b>Crawler</b><span>→</span><b>server-rendered HTML</b><span>·</span><b>Staff</b><span>→</span><b>Google sign-in</b><span>→</span><b>admin</b><span>·</span><b>Backend down</b><span>→</span><b>bundled snapshot</b></div>
 </div>
 
 <div class="wrap sec">
   <div class="sh"><h2 data-sc>Decisions</h2><span class="n">Three that mattered</span><span class="c">And why</span></div>
-  <div class="g12 rv3">
+  <div class="g12">
     <div class="dec">
       <span class="n">Decision 01</span>
       <h3>Regulatory logic stays in code. Copy stays with the client.</h3>
-      <p>Everything editable is editable — except the filing calendar. Due dates for ภ.ง.ด.1/3/53, ภ.พ.30 and สปส.1-10 are monthly rules, with annual forms layered onto specific months. That is logic, not copy, so it lives in one module with the year at the top and is reviewed rather than typed into a CMS field.</p>
+      <p>Everything is editable except the filing calendar. Due dates for ภ.ง.ด.1/3/53, ภ.พ.30 and สปส.1-10 are monthly rules, with annual forms layered onto specific months. That is logic, not copy, so it lives in one module with the year at the top and is reviewed rather than typed into a CMS field.</p>
 <pre><span class="c">/* Thai statutory filing data for the 2569 (2026) calendar.
-   Regulatory logic stays in code — page copy is admin-managed content. */</span>
+   Regulatory logic stays in code; page copy is admin-managed content. */</span>
 export const MONTHLY = [
   ["ภ.ง.ด.1/3/53", "PND1/3/53", "ภาษีหัก ณ ที่จ่าย", "Withholding tax", …, 7],
   ["ภ.พ.30",       "PP30",      "ภาษีมูลค่าเพิ่ม",   "VAT return",     …, 15],
@@ -155,18 +155,18 @@ export const MONTHLY = [
       <span class="n">Decision 02</span>
       <h3>The admin form is generated from the content, not hand-built.</h3>
       <p>A hand-written form per page would have meant an admin release every time the firm wanted a new FAQ row or a price line. Instead the editor walks the content JSON and renders a field per leaf, grouped by page. Adding a field on the server is the whole change.</p>
-      <p>The trade is deliberate: the admin gains a field the moment the backend does, and no admin release is needed to expose it. The cost is that the editor must be defensive about shapes it has never seen — which is where most of its code went.</p>
+      <p>The trade is deliberate: the admin gains a field the moment the backend does, and no admin release is needed to expose it. The cost is that the editor must be defensive about shapes it has never seen, which is where most of its code went.</p>
 
     </div>
     <div class="dec">
       <span class="n">Decision 03</span>
       <h3>No deploy key exists to steal.</h3>
-      <p>Releases run from CI, which is the usual place a long-lived cloud credential ends up sitting in a settings page forever. This one authenticates by short-lived federated identity instead, scoped to a single repository — so there is no key file to leak, rotate, or forget. Every release also re-checks the live site afterwards: response headers, crawler visibility, and a frame-by-frame check that the page does not repaint after first render.</p>
+      <p>Releases run from CI, which is the usual place a long-lived cloud credential ends up sitting in a settings page forever. This one authenticates by short-lived federated identity instead, scoped to a single repository, so there is no key file to leak, rotate, or forget. Every release also re-checks the live site afterwards: response headers, crawler visibility, and a frame-by-frame check that the page does not repaint after first render.</p>
 </div>
     <div class="dec">
       <span class="n">Decision 04</span>
       <h3>A quote wizard instead of a contact form.</h3>
-      <p>Prospective clients ask what bookkeeping will cost before they ask anything else. Three steps — business type, volume, services — return an indicative fee on the page, so the first email arrives already qualified.</p>
+      <p>Prospective clients ask what bookkeeping will cost before they ask anything else. Three steps (business type, volume, services) return an indicative fee on the page, so the first email arrives already qualified.</p>
     </div>
   </div>
 </div>
@@ -182,16 +182,16 @@ export const MONTHLY = [
 
 <div class="wrap sec">
   <div class="sh"><h2 data-sc>Closed before launch</h2><span class="n">Since the first draft</span><span class="c">Honest list</span></div>
-  <div class="g12 rv3">
+  <div class="g12">
     <div class="left">
       <ul>
         <li>A pre-launch security review closed a host-header SSRF and a stored-XSS path, and added security headers, rate limiting and server-side validation.</li>
         <li>Deploys are keyless: GitHub Actions authenticates to Google Cloud with Workload Identity Federation, so no cloud key is stored anywhere; tests, secret scanning and a dependency audit run on every release, and the live site is checked after each deploy.</li>
         <li>The shared admin password is gone: staff sign in with their own Google accounts, checked against an allowlist.</li>
-        <li>Sessions no longer live in server memory — Firebase Authentication holds them, so a restart logs nobody out.</li>
+        <li>Sessions no longer live in server memory: Firebase Authentication holds them, so a restart logs nobody out.</li>
         <li>The firm's own photography replaced every placeholder, uploaded by staff through the admin.</li>
         <li>Contact and quote forms save to the database, appear in the admin, and send the office an email alert.</li>
-        <li>Still open: an automatic reply to whoever sent the form — written and tested, waiting on the firm's mail credential.</li>
+        <li>Still open: an automatic reply to whoever sent the form, written and tested, waiting on the firm's mail credential.</li>
       </ul>
     </div>
     <div class="left">
@@ -206,7 +206,7 @@ export const MONTHLY = [
     <a href="case-search-latency.html"><span>Other case study</span><b>Search latency →</b></a>
     <a href="contact.html"><span>Questions about this build</span><b>Contact →</b></a>
   </div>
-  <footer><span>Case study 01 — Prompt Plus Accounting</span><span>Bangkok · UTC+7</span></footer>
+  <footer><span>Case study 01 · Prompt Plus Accounting</span><span>Bangkok · UTC+7</span></footer>
 </div>
 <script src="poster.js"></script>
 </body>

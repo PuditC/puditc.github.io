@@ -30,10 +30,5 @@ document.addEventListener('DOMContentLoaded',()=>{
       if(!shown){shown=true;txt.textContent=addr;hint.textContent='Click again to copy';b.classList.add('on');return}
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(addr).then(()=>hint.textContent='Copied to clipboard').catch(()=>hint.textContent='Select and copy: '+addr)}else{hint.textContent='Select and copy: '+addr}});
   });
-  /* reveal */
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-  document.querySelectorAll('.rv3').forEach(el=>io.observe(el));
-  const showAll=()=>document.querySelectorAll('.rv3:not(.in)').forEach(e=>e.classList.add('in'));
-  setTimeout(showAll,1400);addEventListener('load',()=>setTimeout(showAll,400));
 });
 })();

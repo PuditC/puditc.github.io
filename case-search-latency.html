@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Two minutes to one second — Case study · Pudit Chokmeesuk</title>
+<title>Two minutes to one second: a case study | Pudit Chokmeesuk</title>
 <meta name="description" content="Case study: a search averaging 121 seconds was waiting, not working. Query Store found a parallelism stall; a stopgap got it to ~1s, a rewrite fixed it.">
 <link rel="canonical" href="https://puditc.github.io/case-search-latency.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Pudit Chokmeesuk">
 <meta property="og:locale" content="en">
-<meta property="og:title" content="Two minutes to one second — Case study">
+<meta property="og:title" content="Two minutes to one second: a case study">
 <meta property="og:description" content="A SQL search that averaged 121 seconds was waiting, not working. Diagnosis, a reversible stopgap, and the rewrite that fixed the cause.">
 <meta property="og:url" content="https://puditc.github.io/case-search-latency.html">
 <meta property="og:image" content="https://puditc.github.io/og-image.png">
@@ -24,7 +24,7 @@
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Work","item":"https://puditc.github.io/"},{"@type":"ListItem","position":2,"name":"Two minutes to one second","item":"https://puditc.github.io/case-search-latency.html"}]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="poster.css">
 <script>(()=>{try{const t=localStorage.getItem('pf-poster-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
 <style>
@@ -81,7 +81,7 @@ th{font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform
   </div>
 
   <header class="poster" id="main">
-    <span class="m" style="color:var(--faint)">Case study 02 — Performance</span>
+    <span class="m" style="color:var(--faint)">Case study 02 · Performance</span>
     <h1 class="pt mid"><span><i>Two minutes</i></span></h1>
     <div class="pt out mid"><span><i>to one second</i></span></div>
     <div class="blk"><span>Diagnosis → stopgap → fix</span><span>SQL · ASP.NET · Azure</span><span>2026</span><span class="sp">121 s → 1.6 s</span></div>
@@ -106,19 +106,19 @@ th{font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform
 
 <div class="wrap sec">
   <div class="sh"><h2 data-sc>Diagnosis</h2><span class="n">Symptom to cause</span><span class="c">What the data said</span></div>
-  <div class="g12 rv3">
+  <div class="g12">
     <div class="dec">
-      <span class="n">01 — Symptom</span>
+      <span class="n">01 · Symptom</span>
       <h3>A keyword name search, 121 s on average.</h3>
       <p>Users typed a name and waited. Average 121 seconds, worst case 15.7 minutes.</p>
     </div>
     <div class="dec">
-      <span class="n">02 — What it was not</span>
+      <span class="n">02 · What it was not</span>
       <h3>Not fragmentation.</h3>
       <p>The obvious first move is an index rebuild. It cut logical reads by up to 80%, yet elapsed time did not change. Fewer reads with the same wait means reads were never the bottleneck. A rebuild is a treatment, not a diagnosis.</p>
     </div>
     <div class="dec full">
-      <span class="n">03 — The diagnosis</span>
+      <span class="n">03 · The diagnosis</span>
       <h3>About 5 s of CPU for 121 s of elapsed time.</h3>
       <p>Query Store and the execution plans showed a parallel plan with three merge joins, each fed by order-preserving exchanges. Worker threads were idle more than 95% of the time. The query used about 5 seconds of CPU over 121 seconds elapsed. The work was not slow, it was stalled: the query was waiting, not working.</p>
     </div>
@@ -136,19 +136,19 @@ th{font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform
 
 <div class="wrap sec">
   <div class="sh"><h2 data-sc>Response</h2><span class="n">Three moves</span><span class="c">In order</span></div>
-  <div class="g12 rv3">
+  <div class="g12">
     <div class="dec">
-      <span class="n">04 — The stopgap</span>
+      <span class="n">04 · The stopgap</span>
       <h3>Reversible first, with a rollback.</h3>
       <p>I tested options against production using Query Store, then wrote a script, with a rollback, that capped database-scoped <code>MAXDOP</code> at 4. The DBA team applied it. Search dropped to 0.8–1.0 s in production.</p>
     </div>
     <div class="dec">
-      <span class="n">05 — Tried and dropped</span>
+      <span class="n">05 · Tried and dropped</span>
       <h3>MAXDOP 1 everywhere.</h3>
       <p>I also tried running the whole database at <code>MAXDOP 1</code>, with Query Store hints giving export queries more threads. Search was 0.7–2.5 s, but exports broke, so it was not kept. A faster search that breaks another feature is not a fix.</p>
     </div>
     <div class="dec full">
-      <span class="n">06 — The real fix</span>
+      <span class="n">06 · The real fix</span>
       <h3>Per-row lookups the optimizer cannot stall.</h3>
       <p>A cap on parallelism hides the stall; it does not remove it. I rewrote the view's three owner joins as per-row <code>TOP (1)</code> lookups with <code>OUTER APPLY</code>. Each one uses an index seek, so the stalling plan can no longer be chosen. The pattern, with made-up names:</p>
 <pre><span class="c">-- before: a join the optimizer may turn into a merge join</span>
@@ -172,7 +172,7 @@ OUTER APPLY (
 
 <div class="wrap sec">
   <div class="sh"><h2 data-sc>Result</h2><span class="n">Before and after</span><span class="c">Measured</span></div>
-  <div class="tw rv3">
+  <div class="tw">
     <table>
       <thead><tr><th>Stage</th><th>Environment</th><th>Search time</th></tr></thead>
       <tbody>
@@ -189,14 +189,14 @@ OUTER APPLY (
 
 <div class="wrap sec">
   <div class="sh"><h2 data-sc>Proof and a side fix</h2><span class="n">Before shipping</span><span class="c">And one more</span></div>
-  <div class="g12 rv3">
+  <div class="g12">
     <div class="dec">
-      <span class="n">07 — How I proved it</span>
+      <span class="n">07 · How I proved it</span>
       <h3>Row by row, both directions.</h3>
       <p>A rewrite that is fast but returns different rows is a bug. Before shipping I compared the old and new view output row by row: 26 columns, zero differences in either direction.</p>
     </div>
     <div class="dec">
-      <span class="n">08 — A side fix</span>
+      <span class="n">08 · A side fix</span>
       <h3>A 191 MB report file.</h3>
       <p>A report export produced a 191 MB file because it used an old text-based <code>.xls</code> format. A hotfix that streams a real <code>.xlsx</code> brought it to 20–30 MB.</p>
     </div>
@@ -205,7 +205,7 @@ OUTER APPLY (
 
 <div class="wrap sec">
   <div class="sh"><h2 data-sc>What I'd tell another engineer</h2><span class="n">Five lessons</span><span class="c">Short list</span></div>
-  <div class="g12 rv3">
+  <div class="g12">
     <div class="left">
       <ul>
         <li>Compare CPU time with elapsed time first. A big gap means waiting, and no amount of index work fixes waiting.</li>
@@ -223,7 +223,7 @@ OUTER APPLY (
     <a href="case-prompt-plus.html"><span>Other case study</span><b>Prompt Plus Accounting →</b></a>
     <a href="contact.html"><span>Questions about this</span><b>Contact →</b></a>
   </div>
-  <footer><span>Case study 02 — Search latency</span><span>Bangkok · UTC+7</span></footer>
+  <footer><span>Case study 02 · Search latency</span><span>Bangkok · UTC+7</span></footer>
 </div>
 <script src="poster.js"></script>
 </body>

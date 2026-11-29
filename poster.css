@@ -1,6 +1,6 @@
 /* Poster Grid — shared system for Pudit Chokmeesuk portfolio
-   Helvetica + Space Mono · paper/ink monochrome · light default, dark toggle */
-:root{--paper:#fbfaf8;--ink:#0c0c0c;--graph:#5c6068;--mute:#666663;--faint:#686865;--rule:rgba(12,12,12,.13);--tint:#e8e9ea;--sans:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;--mono:"Space Mono",ui-monospace,Menlo,monospace}
+   Archivo + Space Mono · paper/ink monochrome · light default, dark toggle */
+:root{--paper:#fbfaf8;--ink:#0c0c0c;--graph:#5c6068;--mute:#666663;--faint:#686865;--rule:rgba(12,12,12,.13);--tint:#e8e9ea;--sans:"Archivo",system-ui,sans-serif;--mono:"Space Mono",ui-monospace,Menlo,monospace}
 [data-theme=dark]{--paper:#0c0c0d;--ink:#f6f5f2;--graph:#9aa1ab;--mute:#95958f;--faint:#85857f;--rule:rgba(246,245,242,.16);--tint:#191a1c}
 *{box-sizing:border-box}
 html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
@@ -28,8 +28,8 @@ body>*:not(.grid-ov){position:relative;z-index:2}
 .pt.out{font-size:clamp(1.9rem,13.1vw,10.6rem);letter-spacing:-.035em;color:transparent;-webkit-text-stroke:2px var(--ink)}
 .pt.out.mid{font-size:clamp(1.6rem,9.4vw,7.6rem)}
 .pt span{display:block;overflow:hidden}
-.pt span>i{display:block;font-style:normal;transform:translateY(101%);animation:up 1.05s cubic-bezier(.16,1,.3,1) forwards}
-.pt.out span>i{animation-delay:.12s}
+.pt span>i{display:block;font-style:normal;transform:translateY(101%);animation:up 320ms cubic-bezier(.16,1,.3,1) forwards}
+.pt.out span>i{animation-delay:.08s}
 @keyframes up{to{transform:none}}
 .blk{background:var(--ink);color:var(--paper);display:flex;flex-wrap:wrap;gap:clamp(14px,3vw,44px);align-items:center;padding:9px clamp(12px,1.6vw,18px);margin-block:clamp(12px,2vw,20px)}
 .blk span{font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase}
@@ -40,8 +40,8 @@ body>*:not(.grid-ov){position:relative;z-index:2}
 .sec{padding-block:clamp(40px,6vw,86px)}
 .sh{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.6vw,24px);align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px}
 .sh h2{grid-column:span 6;margin:0;font-weight:700;font-size:clamp(1.2rem,2.4vw,2rem);letter-spacing:-.03em;text-transform:uppercase}
-.sh .n{grid-column:span 3;font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
-.sh .c{grid-column:span 3;text-align:right;font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.sh .n{grid-column:span 3;font-family:var(--mono);font-size:.6875rem;letter-spacing:.04em;color:var(--faint)}
+.sh .c{grid-column:span 3;text-align:right;font-family:var(--mono);font-size:.6875rem;letter-spacing:.04em;color:var(--faint)}
 /* index rows */
 .tbl{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.6vw,24px);padding-block:18px;border-bottom:1px solid var(--rule);transition:background .35s}
 .tbl:hover{background:var(--tint)}
@@ -65,7 +65,7 @@ body>*:not(.grid-ov){position:relative;z-index:2}
 .end .big{grid-column:span 7}
 .end .big a{display:block;font-weight:700;font-size:clamp(1.3rem,4.6vw,3.6rem);letter-spacing:-.04em;line-height:1;word-break:break-word}
 .end .col{grid-column:span 2}
-.end .col h4{margin:0 0 8px;font-family:var(--mono);font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.end .col h4{margin:0 0 8px;font-family:var(--mono);font-size:.6875rem;letter-spacing:.04em;color:var(--faint)}
 .end .col a,.end .col p{display:block;margin:0 0 5px;font-size:.86rem;color:var(--mute)}
 footer{padding-block:12px 26px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
 /* marquee */
@@ -73,15 +73,18 @@ footer{padding-block:12px 26px;display:flex;justify-content:space-between;gap:14
 .mq.drag{cursor:grabbing}
 .mq-t{display:flex;gap:36px;width:max-content;white-space:nowrap;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .mq-t b{color:var(--ink);font-weight:400}
-/* reveal */
-.rv3{opacity:0;transform:translateY(20px);transition:opacity .75s cubic-bezier(.2,.8,.2,1),transform .75s cubic-bezier(.2,.8,.2,1)}
-.rv3.in{opacity:1;transform:none}
 /* placeholder media */
 .ph-media{display:grid;place-items:center;background-image:repeating-linear-gradient(135deg,transparent 0 8px,rgba(120,120,120,.14) 8px 9px)}
 .ph-media span{font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);text-align:center;padding:0 16px}
 @media(max-width:1100px){.band h2{grid-column:span 12}.band .sub{grid-column:span 12;margin-top:18px}.tbl .b,.tbl .c2{grid-column:span 5}.tbl .d{display:none}.end .big{grid-column:span 12}.end .col{grid-column:span 4}}
 @media(max-width:680px){.grid-ov{display:none}.top{grid-template-columns:1fr auto}.top nav{order:3;grid-column:1/-1;flex-wrap:wrap;justify-content:flex-start;gap:2px 18px}.top nav a{padding-block:6px}.tbl .a,.tbl .b,.tbl .c2{grid-column:span 12}.sh h2{grid-column:span 12}.sh .n,.sh .c{display:none}.end .col{grid-column:span 6}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+/* link snap + 1 Hz index marker (transform/opacity only) */
+.end .col a{position:relative;display:inline-block;opacity:.75;transition:opacity 140ms ease-out}
+.end .col a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 140ms ease-out}
+.end .col a:hover{opacity:1}.end .col a:hover::after{transform:scaleX(1)}
+@keyframes tick{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}
+.plates .pl:first-child .ix{animation:tick 1s steps(1,end) infinite}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}.plates .pl:first-child .ix{animation:none}.end .col a,.end .col a::after{transition:none}}
 
 /* email reveal */
 .mail-btn{display:flex;flex-direction:column;gap:10px;align-items:flex-start;background:none;border:0;padding:0;margin:0;cursor:pointer;color:var(--ink);font-family:inherit;text-align:left}

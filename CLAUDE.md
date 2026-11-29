@@ -28,7 +28,7 @@ There is no dev server. To preview, serve the folder with anything static, e.g.
 
 ```
 site/
-  index.html             Work — poster hero, 8 project plates, statement band, index table
+  index.html             Work — poster hero, 13 project plates, statement band, index table
   about.html             Timeline, portrait panel
   signals.html           Live GitHub activity (client-side fetch of the public API)
   contact.html           Contact, with click-to-reveal email
@@ -76,9 +76,9 @@ stops a light flash on a dark-theme reload. Keep it when adding a page.
 
 ### The work plates — `site/index.html`
 
-Nine project cards plus the About call-to-action, in a 12-column grid: `.pl` spans 4, `.pl.w6`
+Thirteen project cards plus the About call-to-action, in a 12-column grid: `.pl` spans 4, `.pl.w6`
 spans 6. **Every row must add up to 12** or the grid's rule-coloured background shows through as
-a grey block. Current tiling is `6+6 / 6+6 / 4+4+4 / 4+4+4`, the last cell being the CTA. Adding
+a grey block. Current tiling is `6+6 / 6+6 / 4+4+4 / 4+4+4 / 6+6`, the last cell being the CTA. Adding
 or removing a card means re-tiling the whole set and renumbering every `.ix`.
 
 Screenshots are greyscaled by CSS and only regain colour on hover — so capture them at normal
